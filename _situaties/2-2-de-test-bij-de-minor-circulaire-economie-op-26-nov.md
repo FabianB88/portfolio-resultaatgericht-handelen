@@ -1,6 +1,7 @@
 ---
 title: "De test bij de minor Circulaire Economie op 26 november gaat niet door"
 nr: "2.2"
+titel_kort: "Test minor CE vervalt"
 thema: "2"
 thema_naam: "Omgaan met tegenslag & onzekerheid"
 volgorde: 5

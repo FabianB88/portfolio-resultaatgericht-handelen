@@ -1,6 +1,7 @@
 ---
 title: "Gesprekken met opleidingen lopen uit"
 nr: "2.3"
+titel_kort: "Gesprekken lopen uit"
 thema: "2"
 thema_naam: "Omgaan met tegenslag & onzekerheid"
 volgorde: 6

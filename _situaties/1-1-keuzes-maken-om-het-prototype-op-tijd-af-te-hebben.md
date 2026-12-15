@@ -1,6 +1,7 @@
 ---
 title: "Keuzes maken om het prototype op tijd af te hebben"
 nr: "1.1"
+titel_kort: "Prototype op tijd af"
 thema: "1"
 thema_naam: "Doelgericht handelen & prioriteiten bepalen"
 volgorde: 1

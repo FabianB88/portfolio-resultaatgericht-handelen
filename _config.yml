@@ -27,12 +27,15 @@ defaults:
 # De drie thema's van resultaatgericht handelen
 themas:
   - id: "1"
+    kort: "Doelgericht & prioriteiten"
     naam: "Doelgericht handelen & prioriteiten bepalen"
     vraag: "Hoe houd ik het doel scherp en kies ik wat eerst moet?"
   - id: "2"
+    kort: "Tegenslag & onzekerheid"
     naam: "Omgaan met tegenslag & onzekerheid"
     vraag: "Wat doe ik als het anders loopt dan gepland?"
   - id: "3"
+    kort: "Flexibel & risico’s"
     naam: "Flexibel handelen & risico’s nemen"
     vraag: "Durf ik te kiezen als nog niet alles zeker is?"
 

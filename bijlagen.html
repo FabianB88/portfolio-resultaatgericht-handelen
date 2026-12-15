@@ -3,34 +3,25 @@ title: Bijlagen
 permalink: /bijlagen/
 ---
 {% assign situaties = site.situaties | sort: "volgorde" %}
-<div class="wrap">
-  <header class="pagina-kop">
-    <h1>Bijlagen</h1>
-    <p class="lead">Het bewijs bij de situaties. Bij elke bijlage zie je bij welke situaties hij hoort.</p>
-  </header>
+<p class="greet">Bijlagen</p>
+<p class="muted intro">Het bewijs bij de situaties. Per bijlage zie je bij welke situaties hij hoort.</p>
 
-  <ul class="bijlagen">
-  {% for b in site.data.bijlagen %}
-    <li id="{{ b.anker }}" class="bijlage">
-      <div class="bijlage-kop">
-        <span class="code">{{ b.code }}</span>
-        <h2>{{ b.titel }}</h2>
-      </div>
-      <p>{{ b.toelichting }}</p>
-      <p class="hoort-bij">Hoort bij:
-        {% for s in situaties %}{% assign hit = s.bewijs | where: "code", b.code | first %}{% if hit %}<a href="{{ s.url | relative_url }}#bewijs">{{ s.nr }}</a>{% endif %}{% endfor %}
-      </p>
-      {% assign getoond = 0 %}
-      {% for a in b.afbeeldingen %}
-        {% assign f = site.static_files | where: "name", a | first %}
-        {% if f %}{% assign getoond = getoond | plus: 1 %}
-        <a href="{{ f.path | relative_url }}" class="bijlage-beeld" target="_blank" rel="noopener"><img src="{{ f.path | relative_url }}" alt="{{ b.code }} – {{ b.titel }}" loading="lazy"></a>
-        {% endif %}
-      {% endfor %}
-      {% if b.afbeeldingen.size > 0 and getoond == 0 %}
-        <p class="niet-openbaar">Schermafbeelding niet openbaar – op te vragen bij de student.</p>
+<div class="bijlagen">
+{% for b in site.data.bijlagen %}
+  <div class="card bijlage" id="{{ b.anker }}">
+    <div class="bijlage-kop"><span class="tag">{{ b.code }}</span><b>{{ b.titel }}</b></div>
+    <p class="muted">{{ b.toelichting }}</p>
+    <div class="chips">
+      {% for s in situaties %}{% assign hit = s.bewijs | where: "code", b.code | first %}{% if hit %}<a class="chip" href="{{ s.url | relative_url }}#bewijs">{{ s.nr }} · {{ s.titel_kort }}</a>{% endif %}{% endfor %}
+    </div>
+    {% assign getoond = 0 %}
+    {% for a in b.afbeeldingen %}
+      {% assign f = site.static_files | where: "name", a | first %}
+      {% if f %}{% assign getoond = getoond | plus: 1 %}
+      <a href="{{ f.path | relative_url }}" class="bijlage-beeld" target="_blank" rel="noopener"><img src="{{ f.path | relative_url }}" alt="{{ b.code }} – {{ b.titel }}" loading="lazy"></a>
       {% endif %}
-    </li>
-  {% endfor %}
-  </ul>
+    {% endfor %}
+    {% if b.afbeeldingen.size > 0 and getoond == 0 %}<p class="tiny"><i data-lucide="lock" class="ico-s"></i> Schermafbeelding niet openbaar, op te vragen bij de student.</p>{% endif %}
+  </div>
+{% endfor %}
 </div>

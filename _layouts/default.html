@@ -1,36 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.nr %}{{ page.nr }} {{ page.title }} · {% elsif page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }} – {{ site.student }}</title>
-  <meta name="description" content="{{ page.kort | default: site.beschrijving }}">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if page.nr %}{{ page.nr }} {{ page.title }} · {% elsif page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.kort | default: site.beschrijving }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="{{ '/' | relative_url }}">
-        <span class="brand-mark" aria-hidden="true">R</span>
-        <span>
-          <span class="brand-title">{{ site.title }}</span>
-          <span class="brand-sub">{{ site.student }} · {{ site.project }}</span>
-        </span>
-      </a>
-      <nav class="nav">
-        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overzicht</a>
-        <a href="{{ '/project/' | relative_url }}"{% if page.url == '/project/' %} aria-current="page"{% endif %}>Het project</a>
-        <a href="{{ '/bijlagen/' | relative_url }}"{% if page.url == '/bijlagen/' %} aria-current="page"{% endif %}>Bijlagen</a>
-      </nav>
+{% assign situaties = site.situaties | sort: "volgorde" %}
+<div class="app">
+  <nav class="sidebar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <div class="brand-mark">RH</div>
+      <div>
+        <div class="brand-name">{{ site.title }}</div>
+        <div class="brand-sub">{{ site.student }}</div>
+      </div>
+    </a>
+
+    <a class="nav-item{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}"><i class="nav-icon" data-lucide="layout-dashboard"></i><span>Overzicht</span></a>
+
+    {% for t in site.themas %}
+    <div class="ch-group">{{ t.id }} · {{ t.kort }}</div>
+    {% assign lijst = situaties | where: "thema", t.id %}
+    {% for s in lijst %}
+    <a class="nav-item sit-item{% if page.url == s.url %} active{% endif %}{% if s.bijzaak %} is-bijzaak{% endif %}" href="{{ s.url | relative_url }}"><span class="nav-nr">{{ s.nr }}</span><span class="nav-txt">{{ s.titel_kort | default: s.title }}</span></a>
+    {% endfor %}
+    {% endfor %}
+
+    <div class="ch-group">Meer</div>
+    <a class="nav-item{% if page.url == '/bijlagen/' %} active{% endif %}" href="{{ '/bijlagen/' | relative_url }}"><i class="nav-icon" data-lucide="paperclip"></i><span>Bijlagen</span></a>
+    <a class="nav-item{% if page.url == '/project/' %} active{% endif %}" href="{{ '/project/' | relative_url }}"><i class="nav-icon" data-lucide="puzzle"></i><span>Het project</span></a>
+
+    <div class="side-foot">
+      <div class="me">
+        <div class="avatar">SH</div>
+        <div><div class="me-name">{{ site.student }}</div><div class="me-sub">{{ site.project }}</div></div>
+      </div>
     </div>
-  </header>
+  </nav>
 
-  <main>
-    {{ content }}
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">{{ site.student }} · {{ site.project }}</div>
-  </footer>
+  <div class="main">
+    <header class="topbar">
+      {% if page.nr %}<span class="tag tag-thema t{{ page.thema }}">Thema {{ page.thema }}</span>{% endif %}
+      <h2>{% if page.nr %}{{ page.nr }} · {% endif %}{{ page.title }}</h2>
+      <div class="spacer"></div>
+      {% if page.nr %}
+        {% for s in situaties %}{% if s.url == page.url %}
+          {% assign vi = forloop.index0 | minus: 1 %}{% assign ni = forloop.index0 | plus: 1 %}
+          {% if forloop.index0 > 0 %}<a class="icon-btn" href="{{ situaties[vi].url | relative_url }}" title="Vorige: {{ situaties[vi].nr }}"><i data-lucide="chevron-left"></i></a>{% endif %}
+          {% if ni < situaties.size %}<a class="icon-btn" href="{{ situaties[ni].url | relative_url }}" title="Volgende: {{ situaties[ni].nr }}"><i data-lucide="chevron-right"></i></a>{% endif %}
+        {% endif %}{% endfor %}
+      {% endif %}
+    </header>
+    <div class="view">
+      {{ content }}
+    </div>
+  </div>
+</div>
+<script>addEventListener('DOMContentLoaded', () => window.lucide && lucide.createIcons());</script>
 </body>
 </html>

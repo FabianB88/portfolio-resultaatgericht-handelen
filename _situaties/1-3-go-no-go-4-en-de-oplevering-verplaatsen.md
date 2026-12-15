@@ -1,6 +1,7 @@
 ---
 title: "Go/no-go 4 en de oplevering verplaatsen"
 nr: "1.3"
+titel_kort: "Oplevering verplaatsen"
 thema: "1"
 thema_naam: "Doelgericht handelen & prioriteiten bepalen"
 volgorde: 3

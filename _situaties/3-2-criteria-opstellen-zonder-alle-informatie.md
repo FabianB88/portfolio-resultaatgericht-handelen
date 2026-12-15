@@ -1,6 +1,7 @@
 ---
 title: "Criteria opstellen zonder alle informatie"
 nr: "3.2"
+titel_kort: "Criteria zonder alle info"
 thema: "3"
 thema_naam: "Flexibel handelen & risico’s nemen"
 volgorde: 8

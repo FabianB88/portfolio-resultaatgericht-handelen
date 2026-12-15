@@ -1,6 +1,7 @@
 ---
 title: "Concepten niet af na de herfstvakantie"
 nr: "2.1"
+titel_kort: "Concepten niet af"
 thema: "2"
 thema_naam: "Omgaan met tegenslag & onzekerheid"
 volgorde: 4

@@ -1,6 +1,7 @@
 ---
 title: "Afweging tussen haalbaarheid en kwaliteit bij het spelbord"
 nr: "3.4"
+titel_kort: "Spelbord: haalbaar én mooi"
 thema: "3"
 thema_naam: "Flexibel handelen & risico’s nemen"
 volgorde: 10

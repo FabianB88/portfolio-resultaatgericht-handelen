@@ -1,76 +1,47 @@
 ---
 layout: default
 ---
-{% assign situaties = site.situaties | sort: "volgorde" %}
 {% assign thema = site.themas | where: "id", page.thema | first %}
-<article class="situatie thema-{{ page.thema }}">
+<div class="sit t{{ page.thema }}">
+  <p class="tiny crumb"><a href="{{ '/' | relative_url }}">Overzicht</a> / {{ thema.naam }}</p>
+  <p class="greet">{{ page.title }}</p>
+  <p class="muted intro">{{ page.kort }}</p>
+  <div class="res-bar"><i data-lucide="circle-check"></i><b>Resultaat</b><span>{{ page.uitkomst }}</span></div>
 
-  <header class="sit-hero">
-    <div class="wrap">
-      <p class="crumb"><a href="{{ '/' | relative_url }}#themas">← Overzicht</a> <span>/</span> {{ thema.naam }}</p>
-      <div class="sit-titel">
-        <span class="nr-groot">{{ page.nr }}</span>
-        <div>
-          <h1>{{ page.title }}</h1>
-          <p class="lead">{{ page.kort }}</p>
-        </div>
-      </div>
-      <p class="uitkomst-badge"><span>Resultaat</span> {{ page.uitkomst }}</p>
-    </div>
-  </header>
+  <p class="section-h">In één oogopslag</p>
+  <div class="flow">
+    {% assign letters = "S,T,A,R,R" | split: "," %}
+    {% assign sleutels = "situatie,taak,actie,resultaat,reflectie" | split: "," %}
+    {% assign namen = "Situatie,Taak,Actie,Resultaat,Reflectie" | split: "," %}
+    {% for k in sleutels %}
+    <a class="card flow-stap s-{{ k }}" href="#{{ k }}">
+      <div class="flow-kop"><span class="letter">{{ letters[forloop.index0] }}</span><b>{{ namen[forloop.index0] }}</b></div>
+      <div class="flow-tekst">{{ page.kern[k] }}</div>
+    </a>
+    {% endfor %}
+  </div>
+  <a class="btn btn-soft verder" href="#verhaal"><i data-lucide="book-open"></i> Lees het volledige verhaal</a>
 
-  <div class="wrap">
-    <section aria-labelledby="schema-kop">
-      <h2 id="schema-kop" class="sectie-kop">In één oogopslag</h2>
-      <ol class="flow">
-        {% assign letters = "S,T,A,R,R" | split: "," %}
-        {% assign sleutels = "situatie,taak,actie,resultaat,reflectie" | split: "," %}
-        {% assign namen = "Situatie,Taak,Actie,Resultaat,Reflectie" | split: "," %}
-        {% for k in sleutels %}
-        <li class="flow-stap stap-{{ k }}">
-          <a href="#{{ k }}">
-            <span class="letter">{{ letters[forloop.index0] }}</span>
-            <span class="flow-naam">{{ namen[forloop.index0] }}</span>
-            <span class="flow-tekst">{{ page.kern[k] }}</span>
-          </a>
-        </li>
-        {% endfor %}
-      </ol>
-      <p class="verder"><a href="#verhaal" class="knop">Lees het volledige verhaal ↓</a></p>
-    </section>
-
-    <section id="verhaal" class="verhaal" aria-label="Volledige uitwerking">
-      <h2 class="sectie-kop">Het volledige verhaal</h2>
+  <div class="split">
+    <div class="card verhaal" id="verhaal">
       <div class="starr">
         {{ content }}
       </div>
-    </section>
+    </div>
 
     {% if page.bewijs %}
-    <section class="bewijs">
-      <h2 class="sectie-kop" id="bewijs">Bewijs</h2>
-      <ul class="bewijs-lijst">
+    <div class="card panel bewijs" id="bewijs">
+      <div class="panel-head"><i data-lucide="paperclip"></i><b>Bewijs</b><span class="tiny">{{ page.bewijs.size }} stukken</span></div>
+      <div>
         {% for b in page.bewijs %}
         {% assign bl = site.data.bijlagen | where: "code", b.code | first %}
-        <li>
-          {% if bl %}<a href="{{ '/bijlagen/' | relative_url }}#{{ bl.anker }}">{% else %}<div>{% endif %}
-            <span class="code">{{ b.code }}</span>
-            <span class="stuk">{{ b.stuk }}</span>
-            <span class="laat-zien">{{ b.laat_zien }}</span>
-          {% if bl %}</a>{% else %}</div>{% endif %}
-        </li>
+        {% if bl %}<a class="mini" href="{{ '/bijlagen/' | relative_url }}#{{ bl.anker }}">{% else %}<div class="mini">{% endif %}
+          <span class="tag">{{ b.code }}</span>
+          <span><b>{{ b.stuk }}</b><span class="tiny">{{ b.laat_zien }}</span></span>
+        {% if bl %}</a>{% else %}</div>{% endif %}
         {% endfor %}
-      </ul>
-    </section>
+      </div>
+    </div>
     {% endif %}
-
-    <nav class="pager">
-      {% for s in situaties %}{% if s.url == page.url %}
-        {% assign i = forloop.index0 %}
-        {% assign vi = i | minus: 1 %}{% assign ni = i | plus: 1 %}
-        {% if i > 0 %}{% assign v = situaties[vi] %}<a class="prev" href="{{ v.url | relative_url }}"><small>← Vorige</small>{{ v.nr }} {{ v.title }}</a>{% else %}<span></span>{% endif %}
-        {% if ni < situaties.size %}{% assign n = situaties[ni] %}<a class="next" href="{{ n.url | relative_url }}"><small>Volgende →</small>{{ n.nr }} {{ n.title }}</a>{% endif %}
-      {% endif %}{% endfor %}
-    </nav>
   </div>
-</article>
+</div>

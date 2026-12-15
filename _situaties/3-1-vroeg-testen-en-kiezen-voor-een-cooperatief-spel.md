@@ -1,6 +1,7 @@
 ---
 title: "Vroeg testen en kiezen voor een coöperatief spel"
 nr: "3.1"
+titel_kort: "Vroeg testen, coöperatief"
 thema: "3"
 thema_naam: "Flexibel handelen & risico’s nemen"
 volgorde: 7

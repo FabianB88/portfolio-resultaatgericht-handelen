@@ -1,6 +1,7 @@
 ---
 title: "Na de test bij Biocentre het spel nog ingrijpend aanpassen"
 nr: "3.3"
+titel_kort: "Spel na laatste test aanpassen"
 thema: "3"
 thema_naam: "Flexibel handelen & risico’s nemen"
 volgorde: 9

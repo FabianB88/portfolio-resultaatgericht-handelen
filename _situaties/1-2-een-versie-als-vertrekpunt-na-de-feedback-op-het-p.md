@@ -1,6 +1,7 @@
 ---
 title: "Eén versie als vertrekpunt na de feedback op het projectplan"
 nr: "1.2"
+titel_kort: "Eén versie als vertrekpunt"
 thema: "1"
 thema_naam: "Doelgericht handelen & prioriteiten bepalen"
 volgorde: 2
