@@ -1,0 +1,88 @@
+---
+title: Resultaatgericht handelen
+---
+{% assign situaties = site.situaties | sort: "volgorde" %}
+
+<section class="home-hero">
+  <div class="wrap">
+    <p class="eyebrow">Voorbereiding CGI · {{ site.project }}</p>
+    <h1>Resultaatgericht handelen</h1>
+    <p class="lead">Tien momenten uit het project <strong>Spel op Maat</strong>, waarin ik met een team een educatief spel over levenscyclusanalyse (LCA) ontwikkelde. Per moment laat ik zien welk doel ik had, welke keuzes ik maakte en wat het opleverde.</p>
+
+    <ul class="cijfers" aria-label="Resultaten in cijfers">
+      <li><strong>3</strong><span>testlocaties<br>(doel: 2)</span></li>
+      <li><strong>11</strong><span>opleidingen<br>benaderd</span></li>
+      <li><strong>5</strong><span>prospects voor<br>afname</span></li>
+      <li><strong>3</strong><span>versies van het spel<br>bij oplevering</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap blok" id="hoe">
+  <h2 class="sectie-kop">Hoe lees je dit?</h2>
+  <ol class="mini-flow" aria-label="STARR">
+    <li><b>S</b>Situatie</li><li><b>T</b>Taak</li><li><b>A</b>Actie</li><li><b>R</b>Resultaat</li><li><b>R</b>Reflectie</li>
+  </ol>
+  <p class="zacht">Klik op een situatie voor een schema in één oogopslag. Daaronder staat het volledige verhaal en het bewijs.</p>
+</section>
+
+<section class="wrap blok" id="tijdlijn">
+  <h2 class="sectie-kop">Het project in de tijd</h2>
+  <div class="tijdlijn-scroll">
+    <ol class="tijdlijn">
+      {% for m in site.data.tijdlijn %}
+      {% assign s = situaties | where: "nr", m.nr | first %}
+      <li class="tl-{{ m.soort }}">
+        {% if s %}<a href="{{ s.url | relative_url }}">{% else %}<div>{% endif %}
+          <span class="tl-datum">{{ m.datum }}</span>
+          <span class="tl-stip"></span>
+          <span class="tl-tekst">{{ m.tekst }}</span>
+          {% if s %}<span class="tl-nr">{{ s.nr }}</span>{% endif %}
+        {% if s %}</a>{% else %}</div>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <p class="legenda"><span class="l-mijlpaal">mijlpaal</span><span class="l-besluit">besluit</span><span class="l-test">test</span><span class="l-tegenslag">tegenslag</span></p>
+</section>
+
+<section class="wrap blok" id="themas">
+  <h2 class="sectie-kop">Situaties per thema</h2>
+  <div class="themas">
+  {% for t in site.themas %}
+    <div class="thema thema-{{ t.id }}">
+      <header>
+        <span class="thema-nr">{{ t.id }}</span>
+        <h3>{{ t.naam }}</h3>
+        <p>{{ t.vraag }}</p>
+      </header>
+      {% assign lijst = situaties | where: "thema", t.id %}
+      <ul class="kaarten">
+      {% for s in lijst %}{% unless s.bijzaak %}
+        <li>
+          <a href="{{ s.url | relative_url }}" class="kaart">
+            <span class="kaart-nr">{{ s.nr }}</span>
+            <span class="kaart-titel">{{ s.title }}</span>
+            <span class="kaart-kort">{{ s.kort }}</span>
+            <span class="kaart-uitkomst">{{ s.uitkomst }}</span>
+          </a>
+        </li>
+      {% endunless %}{% endfor %}
+      </ul>
+      {% for s in lijst %}{% if s.bijzaak %}
+      <a href="{{ s.url | relative_url }}" class="bijzaak"><span>Ook:</span> {{ s.nr }} {{ s.title }} →</a>
+      {% endif %}{% endfor %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="wrap blok" id="meeneem">
+  <h2 class="sectie-kop">Wat ik meeneem</h2>
+  <p class="zacht">De belangrijkste les uit elke situatie, op een rij.</p>
+  <ul class="lessen">
+  {% for s in situaties %}{% unless s.bijzaak %}
+    <li><a href="{{ s.url | relative_url }}#reflectie"><span class="code">{{ s.nr }}</span>{{ s.kern.reflectie }}</a></li>
+  {% endunless %}{% endfor %}
+  </ul>
+</section>

@@ -3,33 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }} – {{ site.student }}</title>
-  <meta name="description" content="{{ page.samenvatting | default: site.beschrijving }}">
+  <title>{% if page.nr %}{{ page.nr }} {{ page.title }} · {% elsif page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }} – {{ site.student }}</title>
+  <meta name="description" content="{{ page.kort | default: site.beschrijving }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="{{ '/' | relative_url }}">
-        <span class="brand-title">{{ site.title }}</span>
-        <span class="brand-sub">{{ site.student }} · {{ site.opleiding }}</span>
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>
+          <span class="brand-title">{{ site.title }}</span>
+          <span class="brand-sub">{{ site.student }} · {{ site.project }}</span>
+        </span>
       </a>
       <nav class="nav">
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overzicht</a>
-        <a href="{{ '/over-mij/' | relative_url }}"{% if page.url == '/over-mij/' %} aria-current="page"{% endif %}>Over mij</a>
-        <a href="{{ '/reflectie/' | relative_url }}"{% if page.url == '/reflectie/' %} aria-current="page"{% endif %}>Reflectie</a>
+        <a href="{{ '/project/' | relative_url }}"{% if page.url == '/project/' %} aria-current="page"{% endif %}>Het project</a>
+        <a href="{{ '/bijlagen/' | relative_url }}"{% if page.url == '/bijlagen/' %} aria-current="page"{% endif %}>Bijlagen</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main>
     {{ content }}
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      {{ site.student }} · {{ site.opleiding }} · {{ 'now' | date: '%Y' }}
-    </div>
+    <div class="wrap">{{ site.student }} · {{ site.project }}</div>
   </footer>
 </body>
 </html>

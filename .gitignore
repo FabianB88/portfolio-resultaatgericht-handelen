@@ -1,0 +1,14 @@
+# Lokale build
+_site/
+.jekyll-cache/
+.sass-cache/
+Gemfile.lock
+
+# Schermafbeeldingen van de bijlagen (mails, chats met namen van anderen).
+# Deze staan bewust NIET in de openbare repository.
+# Wil je een afbeelding toch tonen? Controleer eerst of er geen privégegevens
+# van anderen op staan (of maak ze onherkenbaar) en haal dan deze regel weg.
+assets/bijlagen/*.png
+
+vendor/
+.bundle/

@@ -1,12 +1,11 @@
 # ------------------------------------------------------------
-#  Instellingen van je portfolio-site
-#  Pas hieronder je eigen gegevens aan.
+#  Instellingen van de site. Pas hier je gegevens aan.
 # ------------------------------------------------------------
 
 title: "Resultaatgericht handelen"
-student: "Naam Student"
-opleiding: "Naam opleiding – HAN"
-beschrijving: "Portfolio waarin ik aan de hand van STARR-situaties laat zien hoe ik resultaatgericht handel."
+student: "Syb Hendriks"
+project: "Spel op Maat · HAN Green Office"
+beschrijving: "Tien situaties uit het project Spel op Maat, uitgewerkt met STARR, die laten zien hoe ik resultaatgericht handel."
 
 # Laat 'baseurl' en 'url' weg: GitHub Pages vult die zelf in.
 
@@ -20,15 +19,24 @@ collections:
     permalink: /situaties/:name/
 
 defaults:
-  - scope:
-      path: ""
-      type: situaties
-    values:
-      layout: situatie
-  - scope:
-      path: ""
-    values:
-      layout: default
+  - scope: { path: "", type: situaties }
+    values: { layout: situatie }
+  - scope: { path: "" }
+    values: { layout: default }
+
+# De drie thema's van resultaatgericht handelen
+themas:
+  - id: "1"
+    naam: "Doelgericht handelen & prioriteiten bepalen"
+    vraag: "Hoe houd ik het doel scherp en kies ik wat eerst moet?"
+  - id: "2"
+    naam: "Omgaan met tegenslag & onzekerheid"
+    vraag: "Wat doe ik als het anders loopt dan gepland?"
+  - id: "3"
+    naam: "Flexibel handelen & risico’s nemen"
+    vraag: "Durf ik te kiezen als nog niet alles zeker is?"
 
 exclude:
   - README.md
+  - Gemfile
+  - Gemfile.lock
