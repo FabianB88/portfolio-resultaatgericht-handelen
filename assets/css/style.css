@@ -1,0 +1,144 @@
+/* ------------------------------------------------------------
+   Kleuren: pas deze aan om de site een eigen gezicht te geven
+   ------------------------------------------------------------ */
+:root {
+  --accent: #1f6f5c;        /* hoofdkleur */
+  --accent-zacht: #e6f2ee;
+  --tekst: #1d2321;
+  --tekst-zacht: #5a6662;
+  --lijn: #dfe5e2;
+  --achtergrond: #fbfcfb;
+  --kaart: #ffffff;
+
+  --s: #2f6db5;   /* Situatie */
+  --t: #7a4fb0;   /* Taak */
+  --a: #c2651a;   /* Actie */
+  --r: #1f8a5b;   /* Resultaat */
+  --rf: #b03a5b;  /* Reflectie */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--tekst);
+  background: var(--achtergrond);
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2.1rem; margin: .2em 0 .3em; }
+
+img { max-width: 100%; height: auto; border-radius: 8px; }
+
+/* Header */
+.site-header {
+  background: var(--kaart);
+  border-bottom: 1px solid var(--lijn);
+  padding: 18px 0;
+  margin-bottom: 40px;
+}
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  align-items: center; justify-content: space-between;
+}
+.brand { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.brand-title { font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+.brand-sub { font-size: .85rem; color: var(--tekst-zacht); }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav a {
+  text-decoration: none; color: var(--tekst);
+  padding: 6px 12px; border-radius: 999px;
+}
+.nav a:hover { background: var(--accent-zacht); }
+.nav a[aria-current="page"] { background: var(--accent); color: #fff; }
+
+/* Footer */
+.site-footer {
+  margin-top: 72px; padding: 24px 0;
+  border-top: 1px solid var(--lijn);
+  color: var(--tekst-zacht); font-size: .85rem;
+}
+
+/* Home */
+.hero { margin-bottom: 40px; }
+.hero .lead, .lead { font-size: 1.2rem; color: var(--tekst-zacht); }
+
+.kaarten {
+  list-style: none; padding: 0; margin: 24px 0 48px;
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.kaarten a {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--kaart);
+  border: 1px solid var(--lijn); border-radius: 12px;
+  padding: 20px; text-decoration: none; color: inherit;
+  transition: border-color .15s, transform .15s;
+}
+.kaarten a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.kaarten .nr { font-size: .8rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+.kaarten h3 { margin: 6px 0 8px; font-size: 1.15rem; }
+.kaarten p { margin: 0; color: var(--tekst-zacht); font-size: .95rem; }
+
+table { width: 100%; border-collapse: collapse; margin: 16px 0 32px; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--lijn); vertical-align: top; }
+th { background: var(--accent-zacht); }
+
+.kader {
+  background: var(--accent-zacht);
+  border-radius: 12px; padding: 20px 24px; margin: 24px 0;
+}
+
+/* Situatie-pagina */
+.crumb { margin: 0 0 16px; font-size: .9rem; }
+.label { margin: 0; font-size: .85rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+.situatie-kop { margin-bottom: 32px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 16px 0; }
+.meta dt { font-size: .8rem; color: var(--tekst-zacht); }
+.meta dd { margin: 0; font-weight: 500; }
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li {
+  background: var(--accent-zacht); color: var(--accent);
+  padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 500;
+}
+
+/* STARR-blokken: elke ## kop krijgt automatisch een letter */
+.starr h2 {
+  display: flex; align-items: center; gap: 12px;
+  margin: 40px 0 12px; font-size: 1.4rem;
+}
+.starr h2::before {
+  flex: none; width: 40px; height: 40px; border-radius: 10px;
+  display: grid; place-items: center;
+  color: #fff; font-size: 1.1rem; font-weight: 700;
+  background: var(--accent);
+}
+.starr h2#situatie::before  { content: "S"; background: var(--s); }
+.starr h2#taak::before      { content: "T"; background: var(--t); }
+.starr h2#actie::before     { content: "A"; background: var(--a); }
+.starr h2#resultaat::before { content: "R"; background: var(--r); }
+.starr h2#reflectie::before { content: "R"; background: var(--rf); }
+.starr h2#bewijs::before    { content: "✓"; }
+
+blockquote {
+  margin: 20px 0; padding: 12px 20px;
+  border-left: 4px solid var(--accent);
+  background: var(--kaart); color: var(--tekst-zacht);
+}
+
+.pager {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--lijn);
+}
+.pager a { text-decoration: none; font-weight: 500; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.7rem; }
+}

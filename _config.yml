@@ -1,0 +1,34 @@
+# ------------------------------------------------------------
+#  Instellingen van je portfolio-site
+#  Pas hieronder je eigen gegevens aan.
+# ------------------------------------------------------------
+
+title: "Resultaatgericht handelen"
+student: "Naam Student"
+opleiding: "Naam opleiding – HAN"
+beschrijving: "Portfolio waarin ik aan de hand van STARR-situaties laat zien hoe ik resultaatgericht handel."
+
+# Laat 'baseurl' en 'url' weg: GitHub Pages vult die zelf in.
+
+markdown: kramdown
+kramdown:
+  auto_ids: true
+
+collections:
+  situaties:
+    output: true
+    permalink: /situaties/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: situaties
+    values:
+      layout: situatie
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md

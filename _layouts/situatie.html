@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{% assign situaties = site.situaties | sort: "volgorde" %}
+<article class="situatie">
+  <p class="crumb"><a href="{{ '/' | relative_url }}">← Terug naar overzicht</a></p>
+
+  <header class="situatie-kop">
+    <p class="label">Situatie {{ page.volgorde }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.samenvatting %}<p class="lead">{{ page.samenvatting }}</p>{% endif %}
+    <dl class="meta">
+      {% if page.periode %}<div><dt>Periode</dt><dd>{{ page.periode }}</dd></div>{% endif %}
+      {% if page.context %}<div><dt>Context</dt><dd>{{ page.context }}</dd></div>{% endif %}
+    </dl>
+    {% if page.indicatoren %}
+    <ul class="tags" aria-label="Gedragsindicatoren">
+      {% for i in page.indicatoren %}<li>{{ i }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  <div class="starr">
+    {{ content }}
+  </div>
+
+  <nav class="pager">
+    {% for s in situaties %}
+      {% if s.url == page.url %}
+        {% assign vorige = forloop.index0 | minus: 1 %}
+        {% assign volgende = forloop.index0 | plus: 1 %}
+        {% if vorige >= 0 %}<a class="prev" href="{{ situaties[vorige].url | relative_url }}">← {{ situaties[vorige].title }}</a>{% else %}<span></span>{% endif %}
+        {% if volgende < situaties.size %}<a class="next" href="{{ situaties[volgende].url | relative_url }}">{{ situaties[volgende].title }} →</a>{% endif %}
+      {% endif %}
+    {% endfor %}
+  </nav>
+</article>
